@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="dark scroll-smooth">
+<head>
+    <!-- Metadata & Responsive Viewport -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reem Turki Derhem Sarea | Cybersecurity Portfolio &amp; CV</title>
+
+    <!-- Google Fonts: Inter, Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Configure Tailwind theme tokens for obsidian/midnight executive cybersecurity aesthetic
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#060A14',
+                        surface: '#0C1324',
+                        surfaceLight: '#121C35',
+                        cyanGlow: '#38BDF8',
+                        cobalt: '#3B82F6',
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* Obsidian background with radial illumination and subtle cyber-grid depth */
+        body {
+            background-color: #060A14;
+            color: #F8FAFC;
+            font-family: 'Inter', sans-serif;
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 85% 30%, rgba(59, 130, 246, 0.09) 0%, transparent 50%),
+                linear-gradient(to right, rgba(56, 189, 248, 0.035) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(56, 189, 248, 0.035) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+        }
+
+        /* Glassmorphic Bento card surface */
+        .bento-card {
+            background: linear-gradient(145deg, rgba(12, 19, 36, 0.88), rgba(9, 14, 28, 0.94));
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(56, 189, 248, 0.14);
+            box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.7), inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .bento-card:hover {
+            border-color: rgba(56, 189, 248, 0.38);
+            box-shadow: 0 24px 48px -18px rgba(56, 189, 248, 0.12), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+            transform: translateY(-2px);
+        }
+
+        /* Animated status pulse ring */
+        @keyframes pulseRing {
+            0% { transform: scale(0.95); opacity: 0.7; }
+            70% { transform: scale(1.6); opacity: 0; }
+            100% { transform: scale(1.6); opacity: 0; }
+        }
+
+        .status-ping::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            background-color: #10B981;
+            animation: pulseRing 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+        }
+
+        /* Visual indicators when live text editing mode is active */
+        .edit-mode-active [data-editable="true"] {
+            outline: 1px dashed #38BDF8;
+            border-radius: 4px;
+            padding: 1px 6px;
+            background-color: rgba(56, 189, 248, 0.06);
+        }
+
+        .edit-mode-active [data-editable="true"]:focus {
+            outline: 2px solid #38BDF8;
+            background-color: rgba(56, 189, 248, 0.14);
+        }
+
+        /* Executive print/PDF stylesheet converting dark UI into clean white-paper resume */
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background: #FFFFFF !important;
+                color: #0F172A !important;
+                font-size: 10.5pt;
+            }
+            .bento-card, header, section, footer {
+                background: #FFFFFF !important;
+                color: #0F172A !important;
+                border: 1px solid #CBD5E1 !important;
+                box-shadow: none !important;
+                backdrop-filter: none !important;
+                transform: none !important;
+                break-inside: avoid;
+            }
+            h1, h2, h3, .text-white, .text-slate-100, .text-slate-200 {
+                color: #0F172A !important;
+            }
+            p, span, .text-slate-300, .text-slate-400 {
+                color: #334155 !important;
+            }
+            .text-cyan-400, .text-sky-400, .text-sky-300, .text-blue-400, .text-emerald-400, .text-emerald-300 {
+                color: #1E3A8A !important;
+            }
+            .print-header-banner {
+                border-bottom: 2px solid #0F294A !important;
+                padding-bottom: 1rem !important;
+                margin-bottom: 1.5rem !important;
+            }
+            [data-editable="true"] {
+                outline: none !important;
+                background: transparent !important;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+    <!-- Toast notification banner -->
+    <div id="toast-notification" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-surfaceLight/95 backdrop-blur-xl text-white px-5 py-3.5 rounded-xl shadow-2xl border border-sky-400/30 flex items-center gap-3 no-print">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span id="toast-message" class="text-xs sm:text-sm font-medium text-slate-100">Notification</span>
+    </div>
+
+    <!-- Top floating navigation bar -->
+    <div class="sticky top-0 z-40 px-4 sm:px-6 pt-4 no-print">
+        <nav aria-label="Primary Navigation" class="max-w-6xl mx-auto rounded-2xl bg-surface/80 backdrop-blur-xl border border-sky-400/15 shadow-2xl px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- Brand monogram and title -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 to-blue-600 p-[1px] shadow-lg shadow-sky-500/20">
+                    <div class="w-full h-full bg-obsidian rounded-[11px] flex items-center justify-center font-mono font-bold text-xs text-sky-400 group-hover:text-white transition-colors">
+                        RS
+                    </div>
+                </div>
+                <div class="flex flex-col">
+                    <span data-editable="true" class="font-display font-bold text-sm sm:text-base text-white tracking-tight leading-none">Reem Turki Sarea</span>
+                    <span class="font-mono text-[10px] text-sky-400/80 tracking-widest uppercase mt-1">SEC // PORTFOLIO</span>
+                </div>
+            </a>
+
+            <!-- Section navigation links -->
+            <div class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+                <a href="#overview" class="hover:text-sky-400 transition-colors">Overview</a>
+                <a href="#domains" class="hover:text-sky-400 transition-colors">Focus Areas</a>
+                <a href="#roadmap" class="hover:text-sky-400 transition-colors">Vision &amp; Path</a>
+                <a href="#interests" class="hover:text-sky-400 transition-colors">Hobbies</a>
+                <a href="#contact" class="hover:text-sky-400 transition-colors">Contact</a>
+            </div>
+
+            <!-- Action buttons: Live Edit Mode & PDF Export -->
+            <div class="flex items-center gap-2.5">
+                <button id="edit-toggle-btn" type="button" onclick="toggleEditMode()" class="px-3 py-2 rounded-xl text-xs font-display font-medium bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 transition-all flex items-center gap-1.5 cursor-pointer" title="Toggle live text editing">
+                    <svg class="w-3.5 h-3.5 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
+                    </svg>
+                    <span id="edit-btn-label">Edit Text</span>
+                </button>
+
+                <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl text-xs font-display font-bold bg-gradient-to-r from-sky-400 to-blue-600 hover:from-sky-300 hover:to-blue-500 text-obsidian shadow-lg shadow-sky-500/20 transition-all flex items-center gap-1.5 cursor-pointer">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                    </svg>
+                    <span>Export CV</span>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Main page container -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-20 space-y-12">
+
+        <!-- Executive Hero Section -->
+        <header id="overview" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch print-header-banner">
+
+            <!-- Left column (7 cols): Identity & career summary -->
+            <div class="lg:col-span-7 bento-card rounded-3xl p-7 sm:p-10 flex flex-col justify-between relative overflow-hidden">
+                <!-- Subtle radial accent glow -->
+                <div class="absolute -top-20 -right-20 w-64 h-64 bg-sky-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div>
+                    <!-- Academic status badge -->
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-400/25 mb-6">
+                        <span class="relative flex h-2 w-2 status-ping">
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+                        </span>
+                        <span data-editable="true" class="font-mono text-[11px] font-medium text-emerald-300 tracking-wide">
+                            CYBERSECURITY STUDENT &bull; INTERNATIONAL UNIVERSITY TECHNOLOGY TWINTECH
+                        </span>
+                    </div>
+
+                    <!-- Full name -->
+                    <h1 data-editable="true" class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.12] mb-3">
+                        Reem Turki <span class="bg-gradient-to-r from-sky-300 via-sky-400 to-blue-500 bg-clip-text text-transparent">Derhem Sarea</span>
+                    </h1>
+
+                    <!-- Subtitle -->
+                    <p data-editable="true" class="font-mono text-xs sm:text-sm text-sky-400/90 tracking-wide mb-2">
+                        Aspiring Cybersecurity Specialist &amp; Future Security Founder
+                    </p>
+                    <p data-editable="true" class="font-mono text-xs text-slate-400 mb-5">
+                        Email: <span class="text-sky-300">reemtorkeysarea@gmail.com</span>
+                    </p>
+
+                    <!-- Executive bio -->
+                    <p data-editable="true" class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-xl mb-8">
+                        Cybersecurity student at <strong class="text-white font-semibold">International University Technology Twintech</strong>. Driven by analytical discipline and continuous learning, aiming to become a specialized cybersecurity expert and launch my own security company.
+                    </p>
+                </div>
+
+                <!-- CTAs & key highlights -->
+                <div class="space-y-6">
+                    <div class="flex flex-wrap items-center gap-3.5 no-print">
+                        <a href="#domains" class="px-6 py-3 rounded-xl font-display font-bold text-xs sm:text-sm bg-white text-obsidian hover:bg-sky-50 transition-all shadow-lg">
+                            Explore Focus Areas
+                        </a>
+                        <a href="#contact" class="px-6 py-3 rounded-xl font-display font-semibold text-xs sm:text-sm bg-white/5 hover:bg-white/10 text-white border border-white/15 transition-all">
+                            Get in Touch
+                        </a>
+                    </div>
+
+                    <div class="pt-5 border-t border-white/10 grid grid-cols-3 gap-4">
+                        <div>
+                            <span class="font-mono text-[11px] text-slate-400 block mb-0.5">UNIVERSITY</span>
+                            <span data-editable="true" class="font-display font-bold text-xs sm:text-sm text-white">IUT Twintech</span>
+                        </div>
+                        <div>
+                            <span class="font-mono text-[11px] text-slate-400 block mb-0.5">MAJOR</span>
+                            <span data-editable="true" class="font-display font-bold text-xs sm:text-sm text-sky-400">Cybersecurity</span>
+                        </div>
+                        <div>
+                            <span class="font-mono text-[11px] text-slate-400 block mb-0.5">AMBITION</span>
+                            <span data-editable="true" class="font-display font-bold text-xs sm:text-sm text-emerald-400">Security Founder</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right column (5 cols): Interactive Telemetry HUD Card -->
+            <div class="lg:col-span-5 bento-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+                <div>
+                    <!-- HUD window header -->
+                    <div class="flex items-center justify-between pb-4 mb-5 border-b border-white/10">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
+                        </div>
+                        <span class="font-mono text-[11px] text-slate-400">telemetry_hud.sys</span>
+                    </div>
+
+                    <!-- Tab switcher buttons -->
+                    <div class="flex gap-2 p-1 rounded-xl bg-obsidian/80 border border-white/10 mb-5 no-print">
+                        <button id="tab-btn-profile" type="button" onclick="switchHudTab('profile')" class="flex-1 py-2 px-3 rounded-lg font-mono text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/30 transition-all cursor-pointer">
+                            Profile.json
+                        </button>
+                        <button id="tab-btn-vision" type="button" onclick="switchHudTab('vision')" class="flex-1 py-2 px-3 rounded-lg font-mono text-xs font-medium text-slate-400 hover:text-white transition-all cursor-pointer">
+                            Vision.log
+                        </button>
+                    </div>
+
+                    <!-- Profile.json content -->
+                    <div id="hud-tab-profile" class="font-mono text-xs leading-relaxed bg-obsidian/70 rounded-2xl p-4 sm:p-5 border border-white/5 text-slate-300 space-y-1.5">
+                        <div class="text-slate-500">// Verified academic &amp; career profile</div>
+                        <div><span class="text-sky-400">"name"</span>: <span data-editable="true" class="text-emerald-300">"Reem Turki Derhem Sarea"</span>,</div>
+                        <div><span class="text-sky-400">"email"</span>: <span data-editable="true" class="text-sky-300">"reemtorkeysarea@gmail.com"</span>,</div>
+                        <div><span class="text-sky-400">"field"</span>: <span data-editable="true" class="text-amber-300">"Cybersecurity"</span>,</div>
+                        <div><span class="text-sky-400">"institution"</span>: <span data-editable="true" class="text-slate-200">"Int. Univ. Tech. Twintech"</span>,</div>
+                        <div><span class="text-sky-400">"focus"</span>: [</div>
+                        <div class="pl-4 text-sky-200">"Network Security",</div>
+                        <div class="pl-4 text-sky-200">"Cryptography &amp; InfoSec",</div>
+                        <div class="pl-4 text-sky-200">"Web &amp; System Security"</div>
+                        <div>],</div>
+                        <div><span class="text-sky-400">"mindset"</span>: <span class="text-emerald-400">"Continuous_Learning"</span></div>
+                    </div>
+
+                    <!-- Vision.log content -->
+                    <div id="hud-tab-vision" class="hidden font-mono text-xs leading-relaxed bg-obsidian/70 rounded-2xl p-4 sm:p-5 border border-white/5 text-slate-300 space-y-3">
+                        <div class="text-sky-400 font-semibold">[SPECIALIST_GOAL]</div>
+                        <p data-editable="true" class="font-sans text-xs sm:text-sm text-slate-300">
+                            &rarr; Build deep expertise in securing digital systems, networks, and data against evolving cyber threats.
+                        </p>
+                        <div class="text-emerald-400 font-semibold">[ENTREPRENEURIAL_VISION]</div>
+                        <p data-editable="true" class="font-sans text-xs sm:text-sm text-slate-300">
+                            &rarr; Establish my own cybersecurity company delivering practical security solutions and guidance to organizations.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Bottom HUD status bar -->
+                <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-lg bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="text-xs font-display font-bold text-white block">Defensive &amp; Analytical Mindset</span>
+                            <span class="font-mono text-[11px] text-slate-400">Status: Active Study &amp; Growth</span>
+                        </div>
+                    </div>
+                    <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-300 border border-emerald-400/20">
+                        ACTIVE
+                    </span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Cybersecurity Focus Areas (2x2 Bento Grid) -->
+        <section id="domains" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 px-1">
+                <div>
+                    <span class="font-mono text-xs text-sky-400 uppercase tracking-widest block mb-1">01 // TECHNICAL FOUNDATION</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Cybersecurity Focus Areas</h2>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-400 max-w-md">
+                    Clear and practical core pillars guiding my academic studies and foundational skill development.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Focus Area 01 -->
+                <div class="bento-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-11 h-11 rounded-xl bg-sky-500/10 border border-sky-400/25 flex items-center justify-center text-sky-400 group-hover:bg-sky-400 group-hover:text-obsidian transition-colors">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path>
+                                </svg>
+                            </div>
+                            <span class="font-mono text-xs text-slate-500 group-hover:text-sky-400 transition-colors">DOMAIN // 01</span>
+                        </div>
+                        <h3 data-editable="true" class="font-display text-lg sm:text-xl font-bold text-white mb-2.5">Network Security Fundamentals</h3>
+                        <p data-editable="true" class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
+                            Understanding network communication protocols, traffic flow, firewall concepts, and segmentation to protect connected infrastructure.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5 font-mono text-[11px]">
+                        <span class="px-2.5 py-1 rounded-md bg-white/5 text-sky-300 border border-white/10">TCP/IP &amp; OSI</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white/5 text-sky-300 border border-white/10">Firewalls</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white/5 text-sky-300 border border-white/10">Traffic Basics</span>
+                    </div>
+                </div>
+
+                <!-- Focus Area 02 -->
+                <div class="bento-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-11 h-11 rounded-xl bg-sky-500/10 border border-sky-400/25 flex items-center justify-center text-sky-400 group-hover:bg-sky-400 group-hover:text-obsidian transition-colors">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                                </svg>
+                            </div>
+                            <span class="font-mono text-xs text-slate-500 group-hover:text-sky-400 transition-colors">DOMAIN // 02</span>
+                        </div>
+                        <h3 data-editable="true" class="font-display text-lg sm:text-xl font-bold text-white mb-2.5">Information Security &amp; Cryptography</h3>
+                        <p data-editable="true" class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
+                            Applying core confidentiality, integrity, and availability principles along with encryption and hashing concepts to safeguard sensitive data.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5 font-mono text-[11px]">
+                        <span class="px-2.5 py-1 rounded-md bg-white/5 text-sky-300 border border-white/10">CIA Triad</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white/5 text-sky-300 border border-white/10">Encryption</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white/5 text-sky-300 border border-white/10">Data Protection</span>
+                    </div>
+                </div>
+
+                <!-- Focus Area 03 -->
+                <div class="bento-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-11 h-11 rounded-xl bg-sky-500/10 border border-sky-400/25 flex items-center justify-center text-sky-400 group-hover:bg-sky-400 group-hover:text-obsidian transition-colors">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                                </svg>
+                            </div>
+                            <span class="font-mono text-xs text-slate-500 group-hover:text-sky-400 transition-colors">DOMAIN // 03</span>
+                        </div>
+                        <h3 data-editable="true" class="font-display text-lg sm:text-xl font-bold text-white mb-2.5">Web Application &amp; System Security</h3>
+                        <p data-editable="true" class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
+                            Learning how web applications and operating systems operate, access controls, and secure coding practices to reduce common vulnerabilities.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5 font-mono text-[11px]">
+                        <span class="px-2.5 py-1 rounded-md bg-white/5 text-sky-300 border border-white/10">Web Security</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white/5 text-sky-300 border border-white/10">OS &amp; Linux</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white/5 text-sky-300 border border-white/10">Access Control</span>
+                    </div>
+                </div>
+
+                <!-- Focus Area 04 -->
+                <div class="bento-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-11 h-11 rounded-xl bg-sky-500/10 border border-sky-400/25 flex items-center justify-center text-sky-400 group-hover:bg-sky-400 group-hover:text-obsidian transition-colors">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                                </svg>
+                            </div>
+                            <span class="font-mono text-xs text-slate-500 group-hover:text-sky-400 transition-colors">DOMAIN // 04</span>
+                        </div>
+                        <h3 data-editable="true" class="font-display text-lg sm:text-xl font-bold text-white mb-2.5">Ethical Hacking &amp; Threat Analysis</h3>
+                        <p data-editable="true" class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
+                            Developing an analytical mindset around threat identification, vulnerability awareness, and risk assessment to strengthen defensive readiness.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5 font-mono text-[11px]">
+                        <span class="px-2.5 py-1 rounded-md bg-white/5 text-sky-300 border border-white/10">Threat Awareness</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white/5 text-sky-300 border border-white/10">Risk Basics</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white/5 text-sky-300 border border-white/10">Defensive Mindset</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Academic Path & Entrepreneurial Vision -->
+        <section id="roadmap" class="bento-card rounded-3xl p-7 sm:p-10">
+            <div class="mb-8">
+                <span class="font-mono text-xs text-sky-400 uppercase tracking-widest block mb-1">02 // STRATEGIC TRAJECTORY</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Academic Path &amp; Future Vision</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Stage 1 -->
+                <div class="p-6 rounded-2xl bg-obsidian/70 border border-sky-400/20 relative">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="font-mono text-xs font-semibold px-2.5 py-1 rounded-md bg-sky-500/15 text-sky-300 border border-sky-400/30">PHASE 01 // CURRENT</span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                    </div>
+                    <h3 data-editable="true" class="font-display text-lg font-bold text-white mb-1">Cybersecurity Studies</h3>
+                    <p data-editable="true" class="font-mono text-xs text-sky-400 mb-3">International University Technology Twintech</p>
+                    <p data-editable="true" class="text-sm text-slate-300 leading-relaxed">
+                        Building a strong academic foundation in cybersecurity concepts, networking, systems, and information protection.
+                    </p>
+                </div>
+
+                <!-- Stage 2 -->
+                <div class="p-6 rounded-2xl bg-obsidian/70 border border-white/10 relative">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="font-mono text-xs font-semibold px-2.5 py-1 rounded-md bg-white/5 text-slate-300 border border-white/10">PHASE 02 // GROWTH</span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+                    </div>
+                    <h3 data-editable="true" class="font-display text-lg font-bold text-white mb-1">Becoming a Specialist</h3>
+                    <p data-editable="true" class="font-mono text-xs text-sky-400 mb-3">Hands-On Labs &amp; Continuous Skill Building</p>
+                    <p data-editable="true" class="text-sm text-slate-300 leading-relaxed">
+                        Deepening practical security skills through guided labs, certifications, and ongoing self-directed study.
+                    </p>
+                </div>
+
+                <!-- Stage 3 -->
+                <div class="p-6 rounded-2xl bg-gradient-to-br from-sky-950/50 to-obsidian border border-sky-400/30 relative">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="font-mono text-xs font-semibold px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">PHASE 03 // AMBITION</span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                    </div>
+                    <h3 data-editable="true" class="font-display text-lg font-bold text-white mb-1">Launch My Own Company</h3>
+                    <p data-editable="true" class="font-mono text-xs text-emerald-300 mb-3">Independent Cybersecurity Enterprise</p>
+                    <p data-editable="true" class="text-sm text-slate-300 leading-relaxed">
+                        Establishing my own cybersecurity company to provide trusted security solutions, assessments, and guidance.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hobbies & Intellectual Interests -->
+        <section id="interests" class="space-y-6">
+            <div class="px-1">
+                <span class="font-mono text-xs text-sky-400 uppercase tracking-widest block mb-1">03 // INTELLECTUAL FUEL</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Hobbies &amp; Personal Interests</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+                <!-- Hobby 1: Continuous Learning (7 cols) -->
+                <div class="md:col-span-7 bento-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 flex-shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="font-mono text-xs text-sky-400">CORE HABIT</span>
+                            <h3 data-editable="true" class="font-display text-xl font-bold text-white mt-0.5 mb-2.5">Continuous Learning</h3>
+                            <p data-editable="true" class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                                Cybersecurity evolves every day, so I dedicate time to exploring new security concepts, staying curious about emerging technologies, and steadily growing my analytical and leadership skills.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hobby 2: Reading Novels (5 cols) -->
+                <div class="md:col-span-5 bento-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-blue-500/15 border border-blue-400/30 flex items-center justify-center text-blue-400 flex-shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="font-mono text-xs text-blue-400">FAVORITE HOBBY</span>
+                            <h3 data-editable="true" class="font-display text-xl font-bold text-white mt-0.5 mb-2.5">Reading Novels</h3>
+                            <p data-editable="true" class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                                Reading novels gives me space to reflect, broaden my perspective, and strengthen deep focus and creative problem-solving alongside my technical studies.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Direct Contact & Domain Readiness Section -->
+        <section id="contact" class="bento-card rounded-3xl p-7 sm:p-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Left column (5 cols): Contact details & profiles -->
+                <div class="lg:col-span-5 flex flex-col justify-between space-y-6">
+                    <div>
+                        <span class="font-mono text-xs text-sky-400 uppercase tracking-widest block mb-1">04 // INITIATE CONNECTION</span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mb-3">Contact Me</h2>
+                        <p data-editable="true" class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                            Open to cybersecurity learning opportunities, academic connections, mentorship, and professional networking.
+                        </p>
+                    </div>
+
+                    <div class="space-y-3.5">
+                        <!-- Email copy card -->
+                        <div class="p-4 rounded-2xl bg-obsidian/80 border border-white/10 flex items-center justify-between">
+                            <div>
+                                <span class="font-mono text-[11px] text-slate-400 block mb-0.5">EMAIL ADDRESS</span>
+                                <span id="contact-email" data-editable="true" class="font-mono text-xs sm:text-sm font-semibold text-white">reemtorkeysarea@gmail.com</span>
+                            </div>
+                            <button type="button" onclick="copyText('contact-email', 'Email address copied to clipboard!')" class="px-3.5 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-400/30 font-mono text-xs font-semibold transition-colors no-print cursor-pointer">
+                                Copy
+                            </button>
+                        </div>
+
+                        <!-- Academic affiliation card -->
+                        <div class="p-4 rounded-2xl bg-obsidian/80 border border-white/10">
+                            <span class="font-mono text-[11px] text-slate-400 block mb-0.5">ACADEMIC AFFILIATION</span>
+                            <span data-editable="true" class="text-xs sm:text-sm font-semibold text-slate-200">International University Technology Twintech</span>
+                        </div>
+                    </div>
+
+                    <!-- Social / professional links -->
+                    <div class="flex flex-wrap gap-3 pt-2 no-print">
+                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-sky-500/20 border border-white/10 hover:border-sky-400/40 text-xs font-mono font-semibold text-slate-200 hover:text-white transition-all flex items-center gap-2">
+                            <span>LinkedIn</span>
+                            <span>&nearr;</span>
+                        </a>
+                        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-sky-500/20 border border-white/10 hover:border-sky-400/40 text-xs font-mono font-semibold text-slate-200 hover:text-white transition-all flex items-center gap-2">
+                            <span>GitHub</span>
+                            <span>&nearr;</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right column (7 cols): Interactive contact form -->
+                <div class="lg:col-span-7 bg-obsidian/70 rounded-2xl p-6 sm:p-7 border border-white/10 no-print">
+                    <div class="flex items-center justify-between mb-5">
+                        <h3 class="font-display text-lg font-bold text-white">Send a Message</h3>
+                        <span class="font-mono text-[11px] text-emerald-400">&bull; DIRECT CHANNEL</span>
+                    </div>
+                    <form id="contact-form" onsubmit="handleFormSubmit(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="sender-name" class="block font-mono text-xs text-slate-400 mb-1.5">Your Name</label>
+                                <input type="text" id="sender-name" required placeholder="Enter your name" class="w-full px-4 py-2.5 rounded-xl bg-surface border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 transition-colors">
+                            </div>
+                            <div>
+                                <label for="sender-email" class="block font-mono text-xs text-slate-400 mb-1.5">Email Address</label>
+                                <input type="email" id="sender-email" required placeholder="name@domain.com" class="w-full px-4 py-2.5 rounded-xl bg-surface border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 transition-colors">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="sender-subject" class="block font-mono text-xs text-slate-400 mb-1.5">Subject</label>
+                            <input type="text" id="sender-subject" required placeholder="Cybersecurity inquiry / connection" class="w-full px-4 py-2.5 rounded-xl bg-surface border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 transition-colors">
+                        </div>
+                        <div>
+                            <label for="sender-message" class="block font-mono text-xs text-slate-400 mb-1.5">Message</label>
+                            <textarea id="sender-message" rows="3" required placeholder="Write your message for Reem..." class="w-full px-4 py-2.5 rounded-xl bg-surface border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 transition-colors"></textarea>
+                        </div>
+                        <button type="submit" class="w-full sm:w-auto px-7 py-3 rounded-xl font-display font-bold text-xs sm:text-sm bg-gradient-to-r from-sky-400 to-blue-600 hover:from-sky-300 hover:to-blue-500 text-obsidian shadow-lg shadow-sky-500/20 transition-all cursor-pointer">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 bg-obsidian/90 py-8 px-4 sm:px-6">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+            <p data-editable="true">&copy; 2026 Reem Turki Derhem Sarea. All rights reserved.</p>
+            <div class="flex items-center gap-3 font-mono text-[11px]">
+                <span class="text-sky-400">CYBERSECURITY PORTFOLIO</span>
+                <span>&bull;</span>
+                <span>CUSTOM DOMAIN READY</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive UI Scripts -->
+    <script>
+        /**
+         * Switch between Profile.json and Vision.log tabs inside the HUD telemetry card.
+         * @param {'profile' | 'vision'} tabName
+         */
+        function switchHudTab(tabName) {
+            try {
+                const profileTab = document.getElementById('hud-tab-profile');
+                const visionTab = document.getElementById('hud-tab-vision');
+                const profileBtn = document.getElementById('tab-btn-profile');
+                const visionBtn = document.getElementById('tab-btn-vision');
+
+                const activeClasses = ['bg-sky-500/20', 'text-sky-300', 'border', 'border-sky-400/30', 'font-semibold'];
+                const inactiveClasses = ['text-slate-400', 'hover:text-white', 'font-medium'];
+
+                if (tabName === 'profile') {
+                    profileTab.classList.remove('hidden');
+                    visionTab.classList.add('hidden');
+                    profileBtn.classList.add(...activeClasses);
+                    profileBtn.classList.remove(...inactiveClasses);
+                    visionBtn.classList.remove(...activeClasses);
+                    visionBtn.classList.add(...inactiveClasses);
+                } else {
+                    visionTab.classList.remove('hidden');
+                    profileTab.classList.add('hidden');
+                    visionBtn.classList.add(...activeClasses);
+                    visionBtn.classList.remove(...inactiveClasses);
+                    profileBtn.classList.remove(...activeClasses);
+                    profileBtn.classList.add(...inactiveClasses);
+                }
+            } catch (err) {
+                showToast('Unable to switch HUD tab.');
+            }
+        }
+
+        // Track live browser editing state
+        let isEditMode = false;
+
+        /**
+         * Toggle contenteditable mode across elements marked with data-editable="true".
+         */
+        function toggleEditMode() {
+            try {
+                isEditMode = !isEditMode;
+                const editableNodes = document.querySelectorAll('[data-editable="true"]');
+                const label = document.getElementById('edit-btn-label');
+                const btn = document.getElementById('edit-toggle-btn');
+
+                document.body.classList.toggle('edit-mode-active', isEditMode);
+
+                editableNodes.forEach(node => {
+                    node.setAttribute('contenteditable', isEditMode ? 'true' : 'false');
+                });
+
+                if (isEditMode) {
+                    label.innerText = 'Done Editing';
+                    btn.classList.add('bg-sky-500/20', 'border-sky-400', 'text-sky-300');
+                    showToast('Live edit enabled: click any outlined text to customize.');
+                } else {
+                    label.innerText = 'Edit Text';
+                    btn.classList.remove('bg-sky-500/20', 'border-sky-400', 'text-sky-300');
+                    showToast('Edits applied. Ready to export as PDF or deploy.');
+                }
+            } catch (err) {
+                showToast('Could not toggle edit mode.');
+            }
+        }
+
+        /**
+         * Copy text from a target element using a fallback textarea + execCommand for iframe compatibility.
+         * @param {string} elementId
+         * @param {string} message
+         */
+        function copyText(elementId, message) {
+            const target = document.getElementById(elementId);
+            if (!target) return;
+
+            const text = target.innerText;
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.setAttribute('readonly', '');
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+
+            try {
+                const successful = document.execCommand('copy');
+                showToast(successful ? message : 'Please copy the email address manually.');
+            } catch (err) {
+                showToast('Please copy the email address manually.');
+            } finally {
+                document.body.removeChild(textarea);
+            }
+        }
+
+        /**
+         * Handle contact form submission with toast feedback instead of native alerts.
+         * @param {Event} event
+         */
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            try {
+                const senderInput = document.getElementById('sender-name');
+                const senderName = senderInput ? senderInput.value.trim() : 'Visitor';
+                showToast(`Thank you, ${senderName}. Your message for Reem has been noted.`);
+                event.target.reset();
+            } catch (err) {
+                showToast('Unable to submit the form right now.');
+            }
+        }
+
+        let toastTimer;
+
+        /**
+         * Display a temporary toast notification in the bottom-right corner.
+         * @param {string} msg
+         */
+        function showToast(msg) {
+            const toast = document.getElementById('toast-notification');
+            const messageEl = document.getElementById('toast-message');
+            if (!toast || !messageEl) return;
+
+            messageEl.innerText = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
